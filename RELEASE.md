@@ -1,0 +1,6 @@
+# Radon 1.0.0 standard library update
+Merge into the existing Radon directory. Python 3.10+ required. No third-party dependencies for these features. Existing VS Code extension stays unchanged.
+
+Run: `py radon.py run examples/database.rad` or `py radon.py run examples/api.rad` (open http://localhost:8000). `examples/modules.rad` demonstrates local .rad imports. Python modules are also supported. Use Python pip for optional third-party libraries, using the same Python interpreter.
+
+Built-ins: App, Page, Tween, ease, read, write, Database (execute/query/close), Server (route/listen/stop), Request (path/query/method/headers/body/json), Response (body/status/headers/text/json), request(url,method,data,headers,timeout), spawn(fn,*args) (returns Future; use result()), read_json, write_json, read_csv, write_csv, sha256. App adds slider, dropdown, textbox, progress. Server routes use exact paths; local development only, not a hardened production server. Use parameterized SQL. Only run trusted Radon scripts: they have full Python privileges. Python export needs radon_std.py and any imported local modules alongside it. Constants are not enforced; translation is line-based, not a complete independent parser. Browser events still use JavaScript. No native compiler or standalone installer included.

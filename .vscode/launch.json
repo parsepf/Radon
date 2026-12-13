@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "radon",
+      "request": "launch",
+      "name": "Debug Radon",
+      "program": "${file}",
+      "stopOnEntry": false
+    }
+  ]
+}

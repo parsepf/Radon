@@ -1,0 +1,5 @@
+let db = Database()
+db.execute("CREATE TABLE notes (text TEXT)")
+db.execute("INSERT INTO notes VALUES (?)", ("Hello Radon",))
+print(db.query("SELECT * FROM notes"))
+db.close()

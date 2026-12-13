@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.buildenv/
+.venv/
+venv/
+build/
+dist/
+native-build/
+release-windows/
+Radon-Windows-Test/
+*.zip
+*.exe
+*.spec
+.env
+.env.*

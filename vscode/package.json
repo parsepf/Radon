@@ -1,0 +1,115 @@
+
+{
+  "name": "radon-language",
+  "displayName": "Radon",
+  "publisher": "ParseCodeProductFamily",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "breakpoints": [
+      {
+        "language": "radon"
+      }
+    ],
+    "languages": [
+      {
+        "id": "radon",
+        "aliases": [
+          "Radon"
+        ],
+        "extensions": [
+          ".rad"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/RadonLanguageIcon.png",
+          "dark": "./icons/RadonLanguageIcon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "radon",
+        "scopeName": "source.radon",
+        "path": "./syntaxes/radon.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "radon.run",
+        "title": "Radon: Run Current File"
+      }
+    ],
+    "configuration": {
+      "title": "Radon",
+      "properties": {
+        "radon.runtime": {
+          "type": "string",
+          "default": "",
+          "description": "Path to radon.py"
+        },
+        "radon.python": {
+          "type": "string",
+          "default": "",
+          "description": "Python executable"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "radon.run",
+        "key": "ctrl+f5",
+        "when": "editorLangId == radon"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "radon",
+        "label": "Radon",
+        "languages": [
+          "radon"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "radon",
+            "request": "launch",
+            "name": "Debug Radon",
+            "program": "${file}",
+            "stopOnEntry": false
+          }
+        ]
+      }
+    ]
+  },
+  "author": {
+    "name": "ParseCode Product Family"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:radon",
+    "onCommand:radon.run",
+    "onDebug:radon"
+  ],
+  "icon": "icons/RadonLanguageIcon.png"
+}

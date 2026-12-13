@@ -1,0 +1,5 @@
+let server = Server()
+function home(req):
+    return {"language": "Radon", "working": true}
+server.route("/", home)
+server.listen(8000)

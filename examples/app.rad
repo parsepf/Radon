@@ -1,0 +1,8 @@
+let app = App("My Radon App", 500, 320)
+app.label("Welcome to Radon", 24)
+let name = app.input()
+let result = app.label("Enter your name")
+function greet():
+    result.configure(text="Hello, " + name.get())
+app.button("Say hello", greet)
+app.show()

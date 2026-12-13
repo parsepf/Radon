@@ -1,0 +1,60 @@
+{
+  "scopeName": "source.radon",
+  "name": "Radon",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.radon",
+      "match": "#.*$|^\\s*//.*$"
+    },
+    {
+      "name": "string.quoted.double.radon",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.radon",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.radon",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.radon",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "keyword.control.radon",
+      "match": "\\b(if|else|elif|for|while|repeat|in|return|break|continue|try|except|finally|raise|import|from|as|pass|with|yield)\\b"
+    },
+    {
+      "name": "storage.type.radon",
+      "match": "\\b(let|const|function|class|def)\\b"
+    },
+    {
+      "name": "constant.language.radon",
+      "match": "\\b(true|false|null|True|False|None)\\b"
+    },
+    {
+      "name": "constant.numeric.radon",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    {
+      "name": "support.function.radon",
+      "match": "\\b(print|input|range|len|str|int|float|read|write|App|Page)\\b"
+    },
+    {
+      "name": "entity.name.function.radon",
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+    },
+    {
+      "name": "keyword.operator.radon",
+      "match": "[-+*/%=!<>]+|\\b(and|or|not|is)\\b"
+    }
+  ]
+}

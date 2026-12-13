@@ -1,0 +1,13 @@
+let events = Events()
+let received = []
+function handler(value):
+    received.append(value)
+events.on("ready", handler)
+events.emit("ready", 42)
+assert received == [42]
+assert clamp(12, 0, 10) == 10
+assert lerp(0, 100, 0.5) == 50
+assert decode64(encode64("Radon")) == b"Radon"
+assert decompress(compress("Radon")) == b"Radon"
+assert password_verify("example", password_hash("example"))
+print("Advanced tests passed")

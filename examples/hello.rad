@@ -1,0 +1,6 @@
+let name = "Radon"
+function greet(person):
+    print("Hello, " + person + "!")
+greet(name)
+repeat 5:
+    print("Radon is running!")
